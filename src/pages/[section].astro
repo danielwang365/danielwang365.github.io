@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { sections } from '../sections';
+export async function getStaticPaths() {
+  return (await sections()).map(section => ({
+    params: { section: section.slug }, props: section,
+  }));
+}
+const { title, entries } = Astro.props;
+---
+<BaseLayout title={title}>
+  <nav><a href="/">← Daniel Wang</a></nav>
+  <h1>{title}</h1>
+  <ol>
+    {entries.map(({ id, data }) => (
+      <li>
+        <div class="heading">
+          <h2><a href={`/${id}/`}>{data.title}&nbsp;<span class="arrow" aria-hidden="true">→</span></a></h2>
+          {data.date ? <time>{data.date.toISOString().slice(0, 10)}</time> : <span>{data.year}</span>}
+        </div>
+        {data.summary && <p>{data.summary}</p>}
+        <div class="links">
+          {Object.entries(data.links).map(([label, url]) => <a href={url}>{label}</a>)}
+          {id === 'projects/stalc-gcs' && <a href={`/${id}/#simulation`}>Simulation</a>}
+        </div>
+      </li>
+    ))}
+  </ol>
+</BaseLayout>

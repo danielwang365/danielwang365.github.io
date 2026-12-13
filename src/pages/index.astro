@@ -1,25 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { sections } from '../sections';
+const links = await sections();
 ---
+<BaseLayout title="Daniel Wang" description="Daniel Wang, Member of Technical Staff at Until Labs. Projects in robotics, applied mathematics, and assistive technology.">
+  <div class="home">
+    <header>
+      <h1>Daniel Wang</h1>
+      <p>Member of Technical Staff <span>@ Until Labs</span></p>
+      <p>BS/MSE in Applied Mathematics &amp; Statistics <span>@ Johns Hopkins University</span></p>
+    </header>
 
-<BaseLayout title="Daniel Wang">
-  <br />
-  <!-- <p><a href="https://github.com/danielwang365">dwang</a>/README.txt</p> -->
-  <p><strong>Daniel Wang</strong></p>
-  <p> "All models are wrong, but some are useful" - George E.P. Box </p>
+    <figure>
+      <blockquote>“All models are wrong, but some are useful.”</blockquote>
+      <figcaption>— George E. P. Box</figcaption>
+    </figure>
 
-  <p style="margin:0; line-height:1.5;">Projects <a href="/projects">here</a></p>
+    <nav aria-label="Explore">
+      {links.map(({ slug, title }) => (
+        <a href={`/${slug}/`}>{title} <span aria-hidden="true">→</span></a>
+      ))}
+    </nav>
 
-  <hr />
-
-  <div class="list">
-    <p class="list"><strong>Member of Technical Staff</strong> @ Until Labs</p>
-    <p class="list"><strong>BS/MSE in Applied Mathematics & Statistics</strong> @ Johns Hopkins University</p>
+    <footer>
+      <div class="links">
+        <a href="https://github.com/danielwang365">GitHub</a>
+        <a href="https://linkedin.com/in/dwang118">LinkedIn</a>
+      </div>
+      <p class="email">daniel.wang [at] untillabs [dot] com</p>
+    </footer>
   </div>
-
-  <hr />
-
-  <p class="list"><span>danielwang365</span> @ <a href="https://github.com/danielwang365">github</a></p>
-  <p class="list"><span>Daniel Wang</span> @ <a href="https://linkedin.com/in/dwang118">linkedin</a></p>
-  <p class="list">daniel.wang [at] untillabs [dot] com</p>
 </BaseLayout>
