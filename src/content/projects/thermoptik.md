@@ -1,11 +1,11 @@
 ---
-title: "ThermOptik"
-summary: "Controlling the temperature of fluid used during eye surgery."
-year: "2023–24"
+title: "ThermOptik surgical fluid heater"
+byline: "Co-inventor · Filed 2023, published 2024"
 order: 5
-links: {"Patent application": "/docs/thermoptik-patent.pdf"}
+figure: thermoptik.png
+caption: "Exploded view of the fluid heater. Fig. 3A, US 2024/0285428 A1."
+links:
+  Patent application: /docs/thermoptik-patent.pdf
 ---
 
-**Filed Feb. 2023 · Published Aug. 2024**
-
-US Patent Application (US 2024/0285428 A1): System and method for dynamic temperature control of the ocular environment during ocular surgery. Features a fluid heater interface module (FHIM) with microcontroller-driven precision temperature regulation of balanced salt solution (BSS), including a heating element, temperature sensor, MOSFET driver, and user interface for real-time outlet temperature adjustment.
+I co-invented an inline heater for the saline solution used to irrigate the eye during surgery. Fluid flows through a serpentine channel next to a heating element. A sensor measures the outlet temperature, and a microcontroller adjusts heater power to match the surgeon’s set point.

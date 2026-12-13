@@ -1,15 +1,17 @@
 ---
-title: "Multi-Robot Trajectory Planning"
-summary: "Coordinating robot paths through tight spaces while keeping formation."
-year: "2026"
-order: 2
-links: {"Thesis": "https://jscholarship.library.jhu.edu/server/api/core/bitstreams/56b6cac5-105a-47e2-9d29-eb915510b76f/content"}
+title: "Multi-robot trajectory planning"
+byline: "MSE thesis, Johns Hopkins · 2026"
+summary: "My planner found collision-free paths for four robots in 47 of 50 simulated trials."
+order: 1
+preview: stalc
+links:
+  Thesis: https://jscholarship.library.jhu.edu/server/api/core/bitstreams/56b6cac5-105a-47e2-9d29-eb915510b76f/content
+  Formulation: /docs/STALC___GCS.pdf
+  Original GIF: /docs/stalc-traces.gif
 ---
 
-**2026 · Master's Thesis**
+I formulated route selection and timing for a team of robots as a mixed-integer convex program. The planner can send two robots through the same narrow passage at different times.
 
-Multi-robot trajectory optimization using a unified STALC (traversal and overwatch coordination) + GCS (Graph of Convex Sets) formulation. Robots navigate through convex regions with Bezier curve trajectories while maintaining formation incentives, overwatch timing constraints, and temporal-spatial collision avoidance. Uses a relaxed-CBS pipeline with candidate path extraction, rounding, and conflict repair.
+I combined STALC formation costs with a Graph of Convex Sets (GCS) to optimize Bézier trajectories. After rounding the relaxed solution, I used conflict-based search to resolve remaining collisions by delaying individual robots.
 
-## Simulation
-
-![Simulated robot paths showing coordinated movements through the environment.](/docs/stalc-traces.gif)
+On a fixed map of 44 convex regions, all four robots maintained the required separation in **47 of 50 trials**. Route selection and repair solved 23 trials. Adding delays solved another 24.

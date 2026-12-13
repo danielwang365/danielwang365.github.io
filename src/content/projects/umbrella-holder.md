@@ -1,9 +1,10 @@
 ---
-title: "Wheelchair Umbrella Holder"
-summary: "A chair-mounted bracket that lets a student use an umbrella hands-free."
-year: ""
+title: "Wheelchair umbrella mount"
 order: 9
-links: {"Documentation": "/docs/umbrella-holder.pdf"}
+figure: mount.jpg
+caption: "The fifth prototype, with ribs reinforcing the joint."
+links:
+  Prototype log: /docs/umbrella-holder.pdf
 ---
 
-A 3D-printed umbrella holder for M, a student with brittle bone disease whose wheelchair is not waterproof. The holder attaches to her wheelchair and allows her to stay dry independently without needing to carry the umbrella herself. Iteratively tested for strength, accessibility, and compatibility with different umbrella sizes.
+Our first mount sat behind the chair, out of reach. We moved it under the left armrest, added an angle adjustment and reinforced the joint. By the fifth prototype, the student we designed it with could attach, adjust and remove her umbrella independently.

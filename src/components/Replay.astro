@@ -1,0 +1,46 @@
+<figure id="simulation">
+  <video width="1200" height="786" muted playsinline controls preload="metadata"
+    aria-label="Four simulated robots crossing a map of convex regions"
+    poster="/figures/stalc.png" src="/figures/stalc.mp4">
+    <a href="/docs/stalc-traces.gif">Watch the simulation</a>
+  </video>
+  <div class="playback" hidden>
+    <button type="button">Play</button>
+    <input type="range" min="0" max="12" value="0" step="0.01" aria-label="Simulation playback position" />
+  </div>
+  <figcaption>Four robots on the Grace’s Quarters map. Each color traces one robot’s path.</figcaption>
+</figure>
+
+<script>
+  const figure = document.querySelector<HTMLElement>('#simulation')!;
+  const video = figure.querySelector('video')!;
+  const controls = figure.querySelector<HTMLElement>('.playback')!;
+  const toggle = figure.querySelector('button')!;
+  const slider = figure.querySelector('input')!;
+
+  if (video.canPlayType('video/mp4')) {
+    video.controls = false;
+    controls.hidden = false;
+    toggle.onclick = () => video.paused ? video.play() : video.pause();
+    video.onplay = () => toggle.textContent = 'Pause';
+    video.onpause = () => toggle.textContent = video.ended ? 'Replay' : 'Play';
+    video.onended = () => toggle.textContent = 'Replay';
+    video.ontimeupdate = () => {
+      slider.value = String(video.currentTime);
+      slider.setAttribute('aria-valuetext', `${video.currentTime.toFixed(1)} seconds`);
+    };
+    slider.oninput = () => {
+      video.pause();
+      video.currentTime = Number(slider.value);
+    };
+    // Play once when the plot comes into view. Keep the final paths visible.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (!video.currentTime) video.play().catch(() => {});
+      }, { threshold: 0.5 });
+      observer.observe(video);
+    }
+  }
+</script>

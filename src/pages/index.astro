@@ -1,33 +1,50 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { sections } from '../sections';
-const links = await sections();
+
+const all = await sections();
+const projects = all.find(section => section.slug === 'projects');
+const selected = projects?.entries.filter(entry => entry.data.preview) ?? [];
+const pictures = {
+  stalc: { file: 'stalc.png', view: '205 12 790 774', width: 1200, height: 786 },
+  brain: { file: 'resection.png', view: '41 42 467 312', width: 1920, height: 1080 },
+  traces: { file: 'natus.jpg', view: '384 100 940 565', width: 1536, height: 759 },
+};
 ---
-<BaseLayout title="Daniel Wang" description="Daniel Wang, Member of Technical Staff at Until Labs. Projects in robotics, applied mathematics, and assistive technology.">
-  <div class="home">
-    <header>
-      <h1>Daniel Wang</h1>
-      <p>Member of Technical Staff <span>@ Until Labs</span></p>
-      <p>BS/MSE in Applied Mathematics &amp; Statistics <span>@ Johns Hopkins University</span></p>
-    </header>
+<BaseLayout title="Daniel Wang" description="Member of Technical Staff at Until Labs. Multi-robot trajectory planning, brain-computer interfaces and assistive devices.">
+  <header class="profile">
+    <h1>Daniel Wang</h1>
+    <p class="quote">“All models are wrong, but some are useful.” <span>— George E. P. Box</span></p>
+    <p><strong>Member of Technical Staff</strong> <span>@ Until Labs</span></p>
+    <p><strong>BS/MSE in Applied Mathematics &amp; Statistics</strong> <span>@ Johns Hopkins University</span></p>
+    <div class="contact">
+      <p>daniel.wang [at] untillabs [dot] com</p>
+      <p><a href="https://github.com/danielwang365">github</a> / <a href="https://linkedin.com/in/dwang118">linkedin</a></p>
+    </div>
+  </header>
 
-    <figure>
-      <blockquote>“All models are wrong, but some are useful.”</blockquote>
-      <figcaption>— George E. P. Box</figcaption>
-    </figure>
-
-    <nav aria-label="Explore">
-      {links.map(({ slug, title }) => (
-        <a href={`/${slug}/`}>{title} <span aria-hidden="true">→</span></a>
+  <nav class="directory" aria-label="Site">
+    <h2>Selected projects</h2>
+    <div>
+      {all.map(({ title, slug, entries }) => (
+        <span>[<a href={`/${slug}/`}>{slug === 'projects' ? `all ${entries.length} projects` : title}</a>]</span>
       ))}
-    </nav>
-
-    <footer>
-      <div class="links">
-        <a href="https://github.com/danielwang365">GitHub</a>
-        <a href="https://linkedin.com/in/dwang118">LinkedIn</a>
-      </div>
-      <p class="email">daniel.wang [at] untillabs [dot] com</p>
-    </footer>
-  </div>
+    </div>
+  </nav>
+  <ul class="selected">
+    {selected.map(({ id, data }) => {
+      const picture = pictures[data.preview!];
+      return (
+        <li>
+          <a class="excerpt" href={`/${id}/`}>
+            <svg class={data.preview} viewBox={picture.view} aria-hidden="true">
+              <image href={`/figures/${picture.file}`} width={picture.width} height={picture.height} />
+            </svg>
+            <strong>{data.title}</strong>
+            <span>{data.summary}</span>
+          </a>
+        </li>
+      );
+    })}
+  </ul>
 </BaseLayout>

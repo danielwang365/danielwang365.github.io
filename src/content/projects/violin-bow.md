@@ -1,9 +1,10 @@
 ---
-title: "Adaptive Violin Bow Grip (“BOB”)"
-summary: "A custom grip that supports a young violinist’s hand and wrist as she plays."
-year: ""
+title: "Adaptive violin bow grip"
 order: 8
-links: {"Documentation": "/docs/adaptive-violin-bow-grip.pdf"}
+figure: bow.jpg
+caption: "CAD model of the bow grip and palm rest."
+links:
+  Design and testing: /docs/adaptive-violin-bow-grip.pdf
 ---
 
-An assistive device for Rose, a student with muscular dystrophy who has inverted thumbs, making it difficult to maintain a proper violin bow grip. The device supports her hand and wrist so she can learn, practice, and maintain a proper bow grip while playing.
+Our first prototype put too much pressure on Rose’s fingers. We designed a 3D-printed grip that supports her palm and rounded the edges where they touched her hand. Rose could play with a lighter grip on the bow.

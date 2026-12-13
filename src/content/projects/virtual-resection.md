@@ -1,13 +1,18 @@
 ---
-title: "Predicting Epilepsy Surgery Outcomes"
-summary: "Can a model of a patient’s brain predict seizure outcomes after surgery?"
-year: "2026"
-order: 1
-links: {"Preprint": "/docs/Virtual_Resection_Leading_Eigenvector_Paper.pdf"}
+title: "Virtual resection for epilepsy surgery"
+byline: "First author · Preprint · 2026"
+summary: "We modeled brain networks from 44 patients’ EEG recordings and predicted surgical outcomes with a cross-validated AUC of 0.80."
+order: 2
+preview: brain
+figure: resection.png
+caption: "From electrode locations and EEG recordings to the network before and after simulated resection. Fig. 1, preprint."
+links:
+  Preprint: /docs/Virtual_Resection_Leading_Eigenvector_Paper.pdf
+  Results: /figures/engel.png
 ---
 
-**2026 · Preprint in submission**
+We fit network models to half-second windows of intracranial EEG recorded between seizures. To simulate surgery, we zeroed the outgoing connections of channels in the suspected seizure onset zone.
 
-Assesses the leading eigenvector (LEV) of dynamic network models, derived from intracranial EEG (iEEG), as a biomarker for virtual resection efficacy in epilepsy surgery planning. Computational virtual resection — simulating removal of candidate brain regions from patient-specific network models — offers a framework for evaluating proposed surgical plans prior to intervention.
+We ranked changes in the leading eigenvector and measured how often those channels appeared in the top 5%. That fraction was the only input to a logistic regression.
 
-Validated on iEEG recordings from 44 patients across four epilepsy centers. LEV attenuation following virtual resection distinguished favorable from unfavorable surgical outcomes, achieving an AUC of 0.8 with 71% accuracy, 74% specificity, and 67% sensitivity.
+Across **44 patients at four epilepsy centers**, leave-one-patient-out testing yielded **a ROC AUC of 0.80** and 71% accuracy for Engel class I versus classes II–IV.

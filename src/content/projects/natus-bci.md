@@ -1,11 +1,18 @@
 ---
-title: "Real-Time Natus BCI"
-summary: "Streaming and visualizing intracranial EEG during recording."
-year: "2024"
-order: 4
-links: {"GitHub": "https://github.com/uw-herron-lab/natus-bci", "Poster": "/docs/natus-bci-poster.pdf"}
+title: "Real-time intracranial EEG streaming"
+byline: "University of Washington · 2024"
+summary: "We streamed Natus EEG over ZeroMQ and benchmarked our Python viewer with up to 128 channels."
+order: 3
+preview: traces
+figure: natus.jpg
+caption: "Eight stereo-EEG channels in the live viewer. Each window spans 2,000 samples."
+links:
+  GitHub: https://github.com/uw-herron-lab/natus-bci
+  Poster: /docs/natus-bci-poster.pdf
 ---
 
-**2024**
+We built a Python interface to stream intracranial EEG from a Natus Quantum amplifier while NeuroWorks recorded on the hospital workstation. A separate machine published raw and processed samples over ZeroMQ so the viewer and decoder could subscribe independently.
 
-Real-time intracranial electroencephalography data streaming and processing system. Built on the Natus Python SDK to interface with Natus Medical NeuroWorks for clinical and research EEG applications. Includes batch preprocessing pipelines, a motor-imagery BCI task using CSP+LDA classification (~90% accuracy), and an EEG visualizer for real-time channel monitoring.
+We tested the live viewer with 1 to 128 channels and batch sizes of 10 to 200 samples. The [viewer benchmarks](/docs/natus-bci-poster.pdf#page=2) show how both affected display delay.
+
+We also built a Pong task in which imagined hand movements control the paddle. The decoder used common spatial patterns and linear discriminant analysis. On a **public motor imagery dataset**, it classified left versus right hand imagery with **90% test accuracy**.

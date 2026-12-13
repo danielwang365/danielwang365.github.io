@@ -1,13 +1,14 @@
 ---
-title: "Hybrid Brain-Machine Interface"
-summary: "Pairing brain signals with facial muscle activity to reduce fatigue."
-year: "2024–25"
-order: 3
-links: {"Paper": "https://arxiv.org/abs/2502.10904", "GitHub": "https://github.com/JHUBCIS/multimodal-bci-robot"}
+title: "Hands-free navigation with EEG and EMG"
+byline: "First author · Johns Hopkins University · 2024–25"
+order: 4
+figure: ssvep.png
+caption: "EEG classifier scores at rest and while looking at each flicker frequency. Fig. 4, Wang et al."
+links:
+  Paper: https://arxiv.org/abs/2502.10904
+  GitHub: https://github.com/JHUBCIS/multimodal-bci-robot
 ---
 
-**2024 - 2025**
+We built an interface for steering two virtual turtles. Looking at a target flickering at 9.75 or 14.25 Hz selected the turtle via EEG. Cheek and neck muscle signals controlled forward motion and rotation.
 
-A hybrid brain-machine interface (BMI) that integrates steady-state visually evoked potential (SSVEP)-based EEG and facial EMG to improve multimodal control and mitigate fatigue in assistive applications. The system dynamically alternates between EEG and EMG inputs, using EEG to detect SSVEP signals and EMG from cheek and neck muscles to optimize control based on task demands.
-
-In a virtual turtle navigation task, the hybrid system achieved task completion times comparable to an EMG-only approach, while 90% of users reported reduced or equal physical demand.
+In a **12-person study**, median time per target was 24.29 seconds with the hybrid interface and 24.67 seconds with EMG alone. About 90% of participants rated physical demand the same or lower with the hybrid controls.

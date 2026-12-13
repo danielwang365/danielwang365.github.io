@@ -1,0 +1,34 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Replay from './Replay.astro';
+
+interface Props { entry: CollectionEntry<'entries'>; single?: boolean }
+const { entry, single = false } = Astro.props;
+const { Content } = await render(entry);
+const { title, byline, links, figure, caption } = entry.data;
+const slug = entry.id.split('/')[1];
+const Heading = single ? 'h1' : 'h2';
+---
+<article class:list={['project', { single }]} id={slug}>
+  <div class="copy">
+    <Heading>{single ? title : <a href={`/${entry.id}/`}>{title}</a>}</Heading>
+    {byline && <p class="byline">{byline}</p>}
+    <Content />
+    <div class="sources">
+      {Object.entries(links).map(([label, url]) => <span>[<a href={url}>{label}</a>]</span>)}
+    </div>
+  </div>
+  {slug === 'stalc-gcs' && <Replay />}
+  {figure && (
+    <figure>
+      <a href={`/figures/${figure}`} aria-label={`View full figure for ${title}`}>
+        {slug === 'thermoptik' ?
+          <svg viewBox="255 212 914 685" role="img" aria-label={caption}>
+            <image href="/figures/thermoptik.png" width="1374" height="1770" />
+          </svg> :
+          <img src={`/figures/${figure}`} alt="" loading={single ? 'eager' : 'lazy'} />}
+      </a>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  )}
+</article>
