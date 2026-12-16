@@ -7,4 +7,4 @@ links:
   Design and testing: /docs/adaptive-violin-bow-grip.pdf
 ---
 
-Our first prototype put too much pressure on Rose’s fingers. We designed a 3D-printed grip that supports her palm and rounded the edges where they touched her hand. Rose could play with a lighter grip on the bow.
+The first prototype put too much pressure on Rose’s fingers. I designed a 3D-printed grip that supports her palm and rounded the edges where they touched her hand. Rose could play with a lighter grip on the bow.

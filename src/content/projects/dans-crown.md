@@ -6,4 +6,4 @@ links:
   Johns Hopkins article: https://hub.jhu.edu/2023/05/02/freedom-of-expression-through-engineering/
 ---
 
-Artist Dan Keplinger paints and types with tools mounted on a carbon-fiber rod attached to his headgear. Our team refitted the crown and made a desk-mounted holder that lets Dan snap a protective eraser tip on and off his stylus using only head movements.
+Artist Dan Keplinger paints and types with tools mounted on a carbon-fiber rod attached to his headgear. I worked with my team to refit the crown and build a desk-mounted holder that lets Dan snap a protective eraser tip on and off his stylus using only head movements.

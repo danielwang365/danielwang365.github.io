@@ -11,6 +11,6 @@ links:
   GitHub: https://github.com/JHUBCIS/multimodal-bci-robot
 ---
 
-We built an interface for steering two virtual turtles. Looking at a target flickering at 9.75 or 14.25 Hz selected the turtle via EEG. Cheek and neck muscle signals controlled forward motion and rotation.
+I built an interface for steering two virtual turtles. Looking at a target flickering at 9.75 or 14.25 Hz selected the turtle via EEG. Cheek and neck muscle signals controlled forward motion and rotation.
 
 In a **12-person study**, median time per target was 24.29 seconds with the hybrid interface and 24.67 seconds with EMG alone. About 90% of participants rated physical demand the same or lower with the hybrid controls.
