@@ -1,51 +1,76 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Cortex from '../components/Cortex.astro';
 import { sections } from '../sections';
 
 const all = await sections();
 const projects = all.find(section => section.slug === 'projects');
 const selected = projects?.entries.filter(entry => entry.data.preview) ?? [];
 const pictures = {
-  stalc: { file: 'stalc.png', view: '205 12 790 774', width: 1200, height: 786 },
-  brain: { file: 'resection.png', view: '41 42 467 312', width: 1920, height: 1080 },
+  stalc: { file: 'stalc.png', view: '276 47 680 673', width: 1200, height: 786 },
+  brain: { file: 'resection.png', view: '54 42 442 308', width: 1920, height: 1080 },
   traces: { file: 'natus.jpg', view: '384 100 940 565', width: 1536, height: 759 },
   ssvep: { file: 'ssvep.png', view: '74 37 780 468', width: 861, height: 569 },
 };
 ---
 <BaseLayout title="Daniel Wang" description="Member of Technical Staff at Until Labs. Multi-robot trajectory planning, brain-computer interfaces and assistive devices.">
-  <header class="profile">
-    <h1>Daniel Wang</h1>
-    <p class="quote">“All models are wrong, but some are useful.” <span>— George E. P. Box</span></p>
-    <p><strong>Member of Technical Staff</strong> <span>@ Until Labs</span></p>
-    <p><strong>BS/MSE in Applied Mathematics &amp; Statistics</strong> <span>@ Johns Hopkins University</span></p>
-    <div class="contact">
-      <p>daniel.wang [at] untillabs [dot] com</p>
-      <p><a href="https://github.com/danielwang365">github</a> / <a href="https://linkedin.com/in/dwang118">linkedin</a></p>
+  <div class="hero">
+    <div class="identity">
+      <p class="prompt"><span aria-hidden="true">❯</span> whoami</p>
+      <h1>Daniel Wang<span class="cursor" aria-hidden="true"></span></h1>
+      <p class="role">Member of Technical Staff <span>@</span> <strong>Until Labs</strong></p>
+      <p class="degree">BS/MSE in Applied Mathematics &amp; Statistics<br/>Johns Hopkins University</p>
+      <a class="mail" href="mailto:daniel.wang@untillabs.com">
+        <svg viewBox="0 0 20 16" width="18" height="15" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true">
+          <rect x="1" y="1" width="18" height="14" rx="1.5"/><path d="m1 2 9 7 9-7"/>
+        </svg>
+        daniel.wang@untillabs.com
+      </a>
     </div>
-  </header>
-
-  <nav class="directory" aria-label="Site">
-    <h2>Selected projects</h2>
-    <div>
-      {all.map(({ title, slug, entries }) => (
-        <span>[<a href={`/${slug}/`}>{slug === 'projects' ? `all ${entries.length} projects` : title}</a>]</span>
-      ))}
-    </div>
+    <Cortex />
+  </div>
+  <nav class="directory" aria-label="Collections">
+    <h2><span aria-hidden="true">~/</span>Selected projects</h2>
+    <span class="keys" aria-hidden="true"><kbd>j</kbd> <kbd>k</kbd> navigate</span>
+    {all.map(({ title, slug, entries }) => (
+      <a href={`/${slug}/`}>{slug === 'projects' ? `All ${entries.length} projects` : title} <span aria-hidden="true">→</span></a>
+    ))}
   </nav>
   <ul class="selected">
-    {selected.map(({ id, data }) => {
+    {selected.map(({ id, data }, i) => {
       const picture = pictures[data.preview!];
       return (
         <li>
-          <a class="excerpt" href={`/${id}/`}>
-            <svg class={data.preview} viewBox={picture.view} aria-hidden="true">
-              <image href={`/figures/${picture.file}`} width={picture.width} height={picture.height} />
-            </svg>
-            <strong>{data.title}</strong>
-            <span>{data.summary}</span>
+          <a class="excerpt" aria-keyshortcuts="j k" href={`/${id}/`}>
+            <span class="index" aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
+            <div class="thumb">
+              <svg class={data.preview} viewBox={picture.view} aria-hidden="true">
+                <image href={`/figures/${picture.file}`} width={picture.width} height={picture.height} />
+              </svg>
+            </div>
+            <div class="detail">
+              <h3>{data.title}</h3>
+              <p>{data.summary}</p>
+            </div>
+            <span class="year">{data.year}</span>
+            <span class="arrow" aria-hidden="true">→</span>
           </a>
         </li>
       );
     })}
   </ul>
+  <footer class="colophon">
+    <p>“All models are wrong, but some are useful.” <span>— George E. P. Box</span></p>
+    <a href="/brain/credits.txt">Brain credits</a>
+  </footer>
 </BaseLayout>
+<script>
+  const projects = Array.from(document.querySelectorAll<HTMLAnchorElement>('.excerpt'));
+  document.addEventListener('keydown', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || !projects.length) return;
+    if (event.key !== 'j' && event.key !== 'k') return;
+    const current = projects.findIndex(link => link === document.activeElement);
+    const next = event.key === 'j' ? current + 1 : (current < 0 ? projects.length : current) - 1;
+    projects[(next + projects.length) % projects.length].focus();
+  });
+</script>

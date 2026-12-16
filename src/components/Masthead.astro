@@ -1,0 +1,38 @@
+---
+const home = Astro.url.pathname === '/';
+---
+<header class="masthead">
+  <a class="brand" href="/" aria-label="Daniel Wang home">
+    <svg viewBox="0 0 28 22" width="28" height="22" aria-hidden="true" fill="currentColor">
+      <path d="M0 1h4v3h4v3h4v3h3v2h-3v3H8v3H4v3H0v-4h3v-3h4v-3H7V8H3V5H0zm15 16h13v4H15z"/>
+    </svg>
+    <span>dwang</span>
+  </a>
+  <nav aria-label="Main">
+    <a aria-current={home ? 'page' : undefined} href="/">Home</a>
+    <a aria-current={Astro.url.pathname.startsWith('/projects/') ? 'page' : undefined} href="/projects/">Projects</a>
+    <a href="https://github.com/danielwang365">GitHub <span aria-hidden="true">↗</span></a>
+    <a href="https://linkedin.com/in/dwang118">LinkedIn <span aria-hidden="true">↗</span></a>
+  </nav>
+  <button type="button" class="theme" aria-label="Light theme" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.7">
+      <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+      <path class="moon" d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"/>
+    </svg>
+  </button>
+</header>
+<script>
+  const root = document.documentElement;
+  const theme = document.querySelector<HTMLButtonElement>('.theme')!;
+  function syncTheme() {
+    const light = root.dataset.theme === 'light';
+    theme.setAttribute('aria-pressed', String(light));
+    theme.title = light ? 'Switch to dark theme' : 'Switch to light theme';
+  }
+  theme.onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    syncTheme();
+    try { localStorage.setItem('theme',root.dataset.theme); } catch {}
+  };
+  syncTheme();
+</script>

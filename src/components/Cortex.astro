@@ -1,0 +1,14 @@
+<div class="visual">
+  <canvas width="960" height="744" role="img" aria-label="A rotating 3D brain made of terminal characters, with simulated pulses of activity"></canvas>
+  <button class="motion" type="button" hidden aria-label="Pause brain animation">
+    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor">
+      <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+      <path class="play" d="M3 1l11 7-11 7z"/>
+    </svg>
+  </button>
+</div>
+<script>
+  import { renderCortex } from '../cortex';
+  const container = document.querySelector<HTMLElement>('.visual')!;
+  renderCortex(container);
+</script>

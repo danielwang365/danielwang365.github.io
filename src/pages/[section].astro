@@ -12,7 +12,17 @@ const portfolio = slug === 'projects';
 ---
 <BaseLayout title={title}>
   <div class:list={{ portfolio }}>
-    <h1 class="path"><a href="/">dwang</a>/{slug}</h1>
+    <div class="path archive">
+      <h1><a href="/">dwang</a>/{slug}</h1>
+      {portfolio && (
+        <select hidden aria-label="Jump to project" id="jump">
+          <option value="">Jump to project</option>
+          {entries.map(({ id, data }, i) =>
+            <option value={id.split('/')[1]}>{String(i + 1).padStart(2, '0')}  {data.title}</option>
+          )}
+        </select>
+      )}
+    </div>
     {portfolio ? (
       entries.map(entry => <Project entry={entry} />)
     ) : (
@@ -29,3 +39,16 @@ const portfolio = slug === 'projects';
     <footer><a href="/">Back to Daniel Wang</a></footer>
   </div>
 </BaseLayout>
+
+<script>
+  const picker = document.querySelector<HTMLSelectElement>('#jump');
+  if (picker) {
+    picker.hidden = false;
+    picker.onchange = () => {
+      if (!picker.value) return;
+      location.hash = picker.value;
+      document.getElementById(picker.value)?.querySelector('h2 a')?.focus({ preventScroll: true });
+      picker.selectedIndex = 0;
+    };
+  }
+</script>

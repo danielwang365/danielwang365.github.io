@@ -3,6 +3,7 @@ title: "Multi-robot trajectory planning"
 byline: "MSE thesis, Johns Hopkins · 2026"
 summary: "My planner found collision-free paths for four robots in 47 of 50 simulated trials."
 order: 1
+year: 2026
 preview: stalc
 links:
   Thesis: https://jscholarship.library.jhu.edu/server/api/core/bitstreams/56b6cac5-105a-47e2-9d29-eb915510b76f/content

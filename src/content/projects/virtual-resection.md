@@ -1,8 +1,9 @@
 ---
 title: "Virtual resection for epilepsy surgery"
 byline: "First author · Preprint · 2026"
-summary: "I modeled brain networks from 44 patients’ EEG recordings and predicted surgical outcomes with a cross-validated AUC of 0.80."
+summary: "I used EEG from 44 patients to predict surgical outcomes with a cross-validated AUC of 0.80."
 order: 2
+year: 2026
 preview: brain
 figure: resection.png
 caption: "From electrode locations and EEG recordings to the network before and after simulated resection. Fig. 1, preprint."

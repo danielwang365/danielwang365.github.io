@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Masthead from '../components/Masthead.astro';
 interface Props { title: string; description?: string }
 const { title, description } = Astro.props;
 ---
@@ -9,6 +10,9 @@ const { title, description } = Astro.props;
     <meta charset="utf-8" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <script is:inline>
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'
+      } catch {}
       if (location.hostname === 'www.danielw.me') {
         const url = new URL(location.href)
         url.hostname = 'danielw.me'
@@ -21,6 +25,7 @@ const { title, description } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
+    <Masthead />
     <main><slot /></main>
   </body>
 </html>

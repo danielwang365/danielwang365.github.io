@@ -7,6 +7,7 @@ const entries = defineCollection({
     title: z.string(),
     summary: z.string().optional(),
     date: z.coerce.date().optional(),
+    year: z.number().optional(),
     byline: z.string().optional(),
     preview: z.enum(["stalc", "brain", "traces", "ssvep"]).optional(),
     figure: z.string().optional(),

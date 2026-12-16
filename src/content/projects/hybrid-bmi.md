@@ -2,6 +2,7 @@
 title: "Hands-free navigation with EEG and EMG"
 byline: "First author · Johns Hopkins University · 2024–25"
 order: 4
+year: 2025
 preview: ssvep
 summary: "In a 12-person study, participants used EEG to select a virtual turtle and EMG from cheek and neck muscles to steer it."
 figure: ssvep.png
