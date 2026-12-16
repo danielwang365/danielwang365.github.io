@@ -2,6 +2,8 @@
 title: "Hands-free navigation with EEG and EMG"
 byline: "First author · Johns Hopkins University · 2024–25"
 order: 4
+preview: ssvep
+summary: "In a 12-person study, participants used EEG to select a virtual turtle and EMG from cheek and neck muscles to steer it."
 figure: ssvep.png
 caption: "EEG classifier scores at rest and while looking at each flicker frequency. Fig. 4, Wang et al."
 links:

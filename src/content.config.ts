@@ -8,7 +8,7 @@ const entries = defineCollection({
     summary: z.string().optional(),
     date: z.coerce.date().optional(),
     byline: z.string().optional(),
-    preview: z.enum(["stalc", "brain", "traces"]).optional(),
+    preview: z.enum(["stalc", "brain", "traces", "ssvep"]).optional(),
     figure: z.string().optional(),
     caption: z.string().optional(),
     order: z.number().optional(),
