@@ -14,8 +14,8 @@ function glyphs(light: boolean) {
   for (let i = 0; i < levels; i++) {
     const t = i / (levels - 1);
     for (const hot of [0, 1]) {
-      ctx.fillStyle = hot ? (light ? '#b2480d' : '#ffb561') :
-        light ? '#006456' : 'rgb(' + [48+138*t*t, 183+72*t, 166+67*t].join(',') + ')';
+      ctx.fillStyle = hot ? (light ? '#b2480d' : '#f1c400') :
+        light ? '#006456' : 'rgb(' + [78+117*t*t, 151+82*t, 224+31*t].join(',') + ')';
       ctx.globalAlpha = 0.16 + 0.84 * t;
       ctx.fillText(ramp[Math.floor(i/2)], 5 + i*10, 8 + hot*10);
     }
@@ -97,9 +97,9 @@ export async function renderCortex(root: HTMLElement) {
     for (const {u,v,intensity} of sparks) {
       const x=u*pitch+3, y=v*pitch+3;
       const glow = ctx.createRadialGradient(x,y,0,x,y,76);
-      glow.addColorStop(0,'#ffdc9b');
-      glow.addColorStop(.12,'#ff963a99');
-      glow.addColorStop(1,'#f7973200');
+      glow.addColorStop(0,night ? '#fff3be' : '#ffdc9b');
+      glow.addColorStop(.12,night ? '#f1c40099' : '#ff963a99');
+      glow.addColorStop(1,night ? '#f1c40000' : '#f7973200');
       ctx.globalAlpha = intensity;
       ctx.fillStyle = glow;
       ctx.fillRect(x-76,y-76,152,152);

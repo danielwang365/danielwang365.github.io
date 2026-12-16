@@ -1,13 +1,15 @@
 :root {
   color-scheme: dark;
-  --bg: #0b0f13;
-  --ink: #eef3f4;
-  --text: #b0bac4;
-  --quiet: #8a98a6;
-  --accent: #75edc3;
-  --line: #293139;
-  --wash: #111b20;
-  --grid: #2a353b;
+  /* Hopkins Heritage Blue and Spirit Blue on a deeper navy for dark mode. */
+  --heritage: #002d72;
+  --bg: #061326;
+  --ink: #f4f8ff;
+  --text: #bbcce1;
+  --quiet: #90a8c7;
+  --accent: #68ace5;
+  --line: #213955;
+  --wash: #0d2547;
+  --grid: #284970;
   --rule: 1px solid var(--line);
   font: 100%/1.55 'SF Mono', SFMono-Regular, ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
   background: var(--bg);
@@ -81,7 +83,11 @@ img, video, figure svg, canvas { width: 100%; height: auto; }
 [data-theme="light"] .visual canvas { background-image: url('/brain/light.webp'); }
 .visual canvas[tabindex] { background-image: none; cursor: grab; touch-action: pan-y; }
 .visual canvas:active { cursor: grabbing; }
-.visual canvas { filter: drop-shadow(0 0 14px #37ffcd17); }
+[data-theme="light"] .visual canvas { filter: drop-shadow(0 0 14px #37ffcd17); }
+:root:not([data-theme="light"]) .visual canvas { filter: drop-shadow(0 0 14px #4e97e034); }
+:root:not([data-theme="light"]) .visual {
+  background: radial-gradient(ellipse closest-side, color-mix(in srgb, var(--heritage) 45%, transparent), transparent);
+}
 .motion { position: absolute; right: calc(2.5% - 16px); bottom: calc(8% - 16px); display: grid; place-items: center; width: 44px; height: 44px; color: var(--quiet); }
 .motion svg { width: 13px; height: 13px; }
 .motion:hover { color: var(--accent); }
