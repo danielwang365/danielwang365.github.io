@@ -42,7 +42,8 @@ img, video, figure svg, canvas { width: 100%; height: auto; }
 .motion[data-paused="true"] .play { display: block; }
 
 .hero { display: grid; grid-template-columns: 55% 45%; align-items: center; padding: 2rem 0; }
-.prompt { color: var(--accent); font-size: 1.05rem; }
+.prompt { display: flex; align-items: center; gap: .65rem; font-size: .9375rem; color: var(--accent); }
+.prompt span { font-size: 1.05rem; }
 .identity h1 { font-size: clamp(2.75rem,5.7vw,4.25rem); line-height: 1.1; letter-spacing: -.072em; margin: .75rem 0 1.25rem; }
 .cursor { display: inline-block; width: .34em; height: .84em; background: var(--accent); vertical-align: -.06em; margin-left: .17em; }
 .role { font-size: 1.04rem; letter-spacing: -.035em; }
@@ -155,7 +156,7 @@ figure { min-width: 0; }
   .masthead nav a:first-child, .masthead nav span { display: none; }
   .hero { display: block; padding: 2rem 0 1.6rem; }
   .identity h1 { font-size: clamp(2rem, 10.7vw, 3.5rem); margin: .5rem 0 1rem; }
-  .degree, .mail, .role { font-size: .82rem; }
+  .degree, .mail, .role, .prompt { font-size: .82rem; }
   .mail { margin-top: 1rem; }
   .visual { max-width: 21rem; margin: .9rem auto 0; }
   .directory { gap: .45rem; padding-bottom: .9rem; }
