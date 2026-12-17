@@ -1,5 +1,5 @@
 ---
-title: "Hands-free navigation with EEG and EMG"
+title: "Hands-free computer control with EEG and EMG"
 byline: "First author · Johns Hopkins University · 2024–25"
 order: 3
 year: 2025
