@@ -3,7 +3,7 @@
 const cols = 160, rows = 124, pitch = 6;
 const levels = 24;
 
-function glyphs(light: boolean) {
+function glyphs() {
   const sheet = document.createElement('canvas');
   sheet.width = levels * 10;
   sheet.height = 20;
@@ -14,8 +14,8 @@ function glyphs(light: boolean) {
   for (let i = 0; i < levels; i++) {
     const t = i / (levels - 1);
     for (const hot of [0, 1]) {
-      ctx.fillStyle = hot ? (light ? '#b2480d' : '#f1c400') :
-        light ? '#006456' : 'rgb(' + [78+117*t*t, 151+82*t, 224+31*t].join(',') + ')';
+      ctx.fillStyle = hot ? '#f1c400' :
+        'rgb(' + [78+117*t*t, 151+82*t, 224+31*t].join(',') + ')';
       ctx.globalAlpha = 0.16 + 0.84 * t;
       ctx.fillText(ramp[Math.floor(i/2)], 5 + i*10, 8 + hot*10);
     }
@@ -35,8 +35,7 @@ export async function renderCortex(root: HTMLElement) {
   const points = new Uint8Array(data);
   const depth = new Float32Array(cols * rows);
   const visible = new Int32Array(cols * rows);
-  const light = () => document.documentElement.dataset.theme === 'light';
-  let sheet = glyphs(light());
+  const sheet = glyphs();
   let angle = -0.35, time = 0;
 
   function draw() {
@@ -62,7 +61,6 @@ export async function renderCortex(root: HTMLElement) {
     }
 
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    const night = !light();
     const sparks = [];
     // Locate the moving pulses on the visible cortex, away from empty space.
     for (let k=0; k<5; k++) {
@@ -93,13 +91,13 @@ export async function renderCortex(root: HTMLElement) {
       const shade = Math.min(levels-1, Math.max(0,Math.floor(tone*levels)));
       ctx.drawImage(sheet,shade*10,energy>0.39 ? 10:0,10,10,u*pitch-2,v*pitch-2,10,10);
     }
-    ctx.globalCompositeOperation = night ? 'lighter' : 'source-over';
+    ctx.globalCompositeOperation = 'lighter';
     for (const {u,v,intensity} of sparks) {
       const x=u*pitch+3, y=v*pitch+3;
       const glow = ctx.createRadialGradient(x,y,0,x,y,76);
-      glow.addColorStop(0,night ? '#fff3be' : '#ffdc9b');
-      glow.addColorStop(.12,night ? '#f1c40099' : '#ff963a99');
-      glow.addColorStop(1,night ? '#f1c40000' : '#f7973200');
+      glow.addColorStop(0, '#fff3be');
+      glow.addColorStop(.12, '#f1c40099');
+      glow.addColorStop(1, '#f1c40000');
       ctx.globalAlpha = intensity;
       ctx.fillStyle = glow;
       ctx.fillRect(x-76,y-76,152,152);
@@ -159,7 +157,5 @@ export async function renderCortex(root: HTMLElement) {
   reduced.onchange = () => { paused = reduced.matches; update(); };
   document.addEventListener('visibilitychange', update);
   new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; update(); }).observe(root);
-  new MutationObserver(() => { sheet = glyphs(light()); draw(); })
-    .observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   draw();
 }
