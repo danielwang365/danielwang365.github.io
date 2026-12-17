@@ -1,6 +1,7 @@
 ---
 title: "Wheelchair umbrella mount"
-order: 10
+year: 2022
+order: 9
 figure: mount.jpg
 caption: "The fifth prototype, with ribs reinforcing the joint."
 links:

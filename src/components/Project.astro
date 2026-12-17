@@ -5,7 +5,7 @@ import Replay from './Replay.astro';
 interface Props { entry: CollectionEntry<'entries'>; single?: boolean }
 const { entry, single = false } = Astro.props;
 const { Content } = await render(entry);
-const { title, byline, links, figure, caption } = entry.data;
+const { title, byline = entry.data.year, links, figure, caption } = entry.data;
 const slug = entry.id.split('/')[1];
 const Heading = single ? 'h1' : 'h2';
 ---
