@@ -1,6 +1,6 @@
 ---
 title: "Hands-free computer control with EEG and EMG"
-byline: "First author · Johns Hopkins University · 2024–25"
+byline: "First author · Johns Hopkins University · 2025"
 order: 3
 year: 2025
 preview: ssvep
