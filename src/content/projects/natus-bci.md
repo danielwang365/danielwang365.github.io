@@ -2,7 +2,7 @@
 title: "Real-time intracranial EEG streaming"
 byline: "University of Washington · 2024"
 summary: "I streamed Natus EEG over ZeroMQ and benchmarked the Python viewer with up to 128 channels."
-order: 3
+order: 5
 year: 2024
 preview: traces
 figure: natus.jpg

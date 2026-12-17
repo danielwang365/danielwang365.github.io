@@ -1,7 +1,7 @@
 ---
 title: "ThermOptik surgical fluid heater"
 byline: "Co-inventor · Filed 2023, published 2024"
-order: 5
+order: 6
 figure: thermoptik.png
 caption: "Exploded view of the fluid heater. Fig. 3A, US 2024/0285428 A1."
 links:

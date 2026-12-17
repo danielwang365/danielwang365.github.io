@@ -1,7 +1,9 @@
 ---
 title: "Dan’s head-mounted brush and stylus"
 byline: "Johns Hopkins Volunteers for Medical Engineering · 2023"
-order: 6
+order: 7
+figure: dans-crown.png
+caption: "Dan’s crown, stylus and desk-mounted holder. Photo by Will Kirk / Johns Hopkins University."
 links:
   Johns Hopkins article: https://hub.jhu.edu/2023/05/02/freedom-of-expression-through-engineering/
 ---

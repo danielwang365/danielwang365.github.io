@@ -5,7 +5,9 @@ import { sections } from '../sections';
 
 const all = await sections();
 const projects = all.find(section => section.slug === 'projects');
-const selected = projects?.entries.filter(entry => entry.data.preview) ?? [];
+const selected = (projects?.entries ?? [])
+  .filter(entry => entry.data.preview)
+  .sort((a, b) => (b.data.year ?? 0) - (a.data.year ?? 0));
 const pictures = {
   stalc: { file: 'stalc.png', view: '276 47 680 673', width: 1200, height: 786 },
   brain: { file: 'resection.png', view: '54 42 442 308', width: 1920, height: 1080 },
@@ -16,7 +18,7 @@ const pictures = {
 <BaseLayout title="Daniel Wang" description="Member of Technical Staff at Until Labs. Multi-robot trajectory planning, brain-computer interfaces and assistive devices.">
   <div class="hero">
     <div class="identity">
-      <p class="prompt"><span aria-hidden="true">❯</span> whoami</p>
+      <p class="prompt" aria-hidden="true">❯</p>
       <h1>Daniel Wang<span class="cursor" aria-hidden="true"></span></h1>
       <p class="role">Member of Technical Staff <span>@</span> <strong>Until Labs</strong></p>
       <p class="degree">BS/MSE in Applied Mathematics &amp; Statistics<br/>Johns Hopkins University</p>

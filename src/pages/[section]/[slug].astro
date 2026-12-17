@@ -15,7 +15,7 @@ const { section, slug } = Astro.params;
 const Content = section === 'projects' ? null : (await render(entry)).Content;
 ---
 <BaseLayout title={title} description={summary}>
-  <nav class="path"><a href="/">dwang</a>/<a href={`/${section}/`}>{section}</a>/{slug}</nav>
+  <nav class="path"><a href="/" aria-label="Home">~</a>/<a href={`/${section}/`}>{section}</a>/{slug}</nav>
   {!Content ? (
     <Project entry={entry} single />
   ) : (

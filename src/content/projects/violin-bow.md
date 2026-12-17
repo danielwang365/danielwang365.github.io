@@ -1,6 +1,6 @@
 ---
 title: "Adaptive violin bow grip"
-order: 8
+order: 9
 figure: bow.jpg
 caption: "CAD model of the bow grip and palm rest."
 links:

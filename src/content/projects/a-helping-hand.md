@@ -1,6 +1,6 @@
 ---
 title: "Wrist-powered prosthetic hand"
-order: 7
+order: 8
 figure: tendons.jpg
 caption: "Revised tendon routing from the fingers to the forearm guard."
 links:

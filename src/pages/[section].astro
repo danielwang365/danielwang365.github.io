@@ -13,7 +13,7 @@ const portfolio = slug === 'projects';
 <BaseLayout title={title}>
   <div class:list={{ portfolio }}>
     <div class="path archive">
-      <h1><a href="/">dwang</a>/{slug}</h1>
+      <h1><a href="/" aria-label="Home">~</a>/{slug}</h1>
       {portfolio && (
         <select hidden aria-label="Jump to project" id="jump">
           <option value="">Jump to project</option>

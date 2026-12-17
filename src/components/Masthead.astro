@@ -3,10 +3,7 @@ const home = Astro.url.pathname === '/';
 ---
 <header class="masthead">
   <a class="brand" href="/" aria-label="Daniel Wang home">
-    <svg viewBox="0 0 28 22" width="28" height="22" aria-hidden="true" fill="currentColor">
-      <path d="M0 1h4v3h4v3h4v3h3v2h-3v3H8v3H4v3H0v-4h3v-3h4v-3H7V8H3V5H0zm15 16h13v4H15z"/>
-    </svg>
-    <span>dwang</span>
+    <img src="/favicon.svg?v=brain" width="36" height="36" alt="" />
   </a>
   <nav aria-label="Main">
     <a aria-current={home ? 'page' : undefined} href="/">Home</a>

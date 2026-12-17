@@ -1,6 +1,6 @@
 ---
 title: "Wheelchair umbrella mount"
-order: 9
+order: 10
 figure: mount.jpg
 caption: "The fifth prototype, with ribs reinforcing the joint."
 links:
